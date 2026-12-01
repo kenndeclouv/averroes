@@ -1,4 +1,4 @@
-const CACHE_NAME = "averroes-cache-v3112026";
+const CACHE_NAME = "averroes-cache-v01122026";
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
