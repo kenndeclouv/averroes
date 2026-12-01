@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'averroes' => [
+        'api_key' => env('AVERROES_API_KEY', 'averroes_dev_key_secret_2026'),
+    ],
+
 ];

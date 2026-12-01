@@ -101,6 +101,15 @@
 </li>
 @endif
 
+<li class="menu-item {{ request()->routeIs('superadmin.apikey.*') ? 'open active' : '' }}">
+    <a href="{{ route('superadmin.apikey.index') }}" class="menu-link">
+        <i class="menu-icon fa-solid fa-key fs-6"></i>
+        <div class="text-truncate">
+            API Keys
+        </div>
+    </a>
+</li>
+
 {{-- <li class="menu-header small text-uppercase">
     <span class="menu-header-text">Menu setiap role</span>
 </li>

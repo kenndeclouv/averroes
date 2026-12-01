@@ -12,13 +12,49 @@ use Illuminate\Http\Request;
 
 class TeachingJournalController extends Controller
 {
-    public function index(Request $request)
+    private function resolveMonthYear(Request $request): string
     {
         $monthYear = $request->input('month');
         if (!$monthYear || !preg_match('/^\d{4}-\d{2}$/', $monthYear)) {
             $now = \Carbon\Carbon::now();
             $monthYear = ($now->day == 1) ? $now->copy()->subMonth()->format('Y-m') : $now->format('Y-m');
         }
+
+        return $monthYear;
+    }
+
+    /**
+     * If the uploaded log has valid entries but none match the selected month,
+     * return the dominant Y-m month found inside the log so it is saved and exported under the right month.
+     */
+    private function detectLogMonthIfMissing(string $filePath, string $selectedMonthYear): ?string
+    {
+        $content = @file_get_contents($filePath);
+        if ($content === false) {
+            return null;
+        }
+
+        $monthCounts = [];
+        foreach (explode("\n", $content) as $line) {
+            if (!preg_match('/^\s*\d+\t.+?\t.+?\t\s*(\d{2}\/\d{2}\/\d{4})\s+\d{2}:\d{2}:\d{2}\t\d+/', $line, $m)) {
+                continue;
+            }
+            $ym = \Carbon\Carbon::createFromFormat('!d/m/Y', $m[1])->format('Y-m');
+            $monthCounts[$ym] = ($monthCounts[$ym] ?? 0) + 1;
+        }
+
+        if (empty($monthCounts) || isset($monthCounts[$selectedMonthYear])) {
+            return null;
+        }
+
+        arsort($monthCounts);
+
+        return (string) array_key_first($monthCounts);
+    }
+
+    public function index(Request $request)
+    {
+        $monthYear = $this->resolveMonthYear($request);
 
         [$year, $month] = explode('-', $monthYear);
 
@@ -40,11 +76,7 @@ class TeachingJournalController extends Controller
 
     public function export(Request $request)
     {
-        $monthYear = $request->input('month');
-        if (!$monthYear || !preg_match('/^\d{4}-\d{2}$/', $monthYear)) {
-            $now = \Carbon\Carbon::now();
-            $monthYear = ($now->day == 1) ? $now->copy()->subMonth()->format('Y-m') : $now->format('Y-m');
-        }
+        $monthYear = $this->resolveMonthYear($request);
 
         [$year, $month] = explode('-', $monthYear);
 
@@ -234,18 +266,12 @@ class TeachingJournalController extends Controller
 
     public function exportFingerprint(Request $request)
     {
-        $monthYear = $request->input('month');
-        if (!$monthYear || !preg_match('/^\d{4}-\d{2}$/', $monthYear)) {
-            $now = \Carbon\Carbon::now();
-            $monthYear = ($now->day == 1) ? $now->copy()->subMonth()->format('Y-m') : $now->format('Y-m');
-        }
+        $monthYear = $this->resolveMonthYear($request);
 
         $logDir = storage_path('app/fingerprint_logs');
         if (!file_exists($logDir)) {
             @mkdir($logDir, 0777, true);
         }
-
-        $storedFilePath = $logDir . '/' . $monthYear . '.txt';
 
         // 1. Handle file upload (store or overwrite)
         if ($request->hasFile('fingerprint_log')) {
@@ -253,8 +279,16 @@ class TeachingJournalController extends Controller
                 'fingerprint_log' => 'file|mimes:txt',
             ]);
             $file = $request->file('fingerprint_log');
+
+            $detectedMonth = $this->detectLogMonthIfMissing($file->getRealPath(), $monthYear);
+            if ($detectedMonth !== null) {
+                $monthYear = $detectedMonth;
+            }
+
             $file->move($logDir, $monthYear . '.txt');
         }
+
+        $storedFilePath = $logDir . '/' . $monthYear . '.txt';
 
         // Check if log file exists for this month
         if (!file_exists($storedFilePath)) {

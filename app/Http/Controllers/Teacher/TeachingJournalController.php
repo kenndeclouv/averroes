@@ -12,16 +12,23 @@ use Illuminate\Support\Facades\Auth;
 
 class TeachingJournalController extends Controller
 {
-    public function index(Request $request)
+    private function resolveMonthYear(Request $request): string
     {
-        // Ambil teacher_id dari user yang sedang login
-        $teacher = Teacher::where('user_id', Auth::id())->firstOrFail();
-
         $monthYear = $request->input('month');
         if (!$monthYear || !preg_match('/^\d{4}-\d{2}$/', $monthYear)) {
             $now = \Carbon\Carbon::now();
             $monthYear = ($now->day == 1) ? $now->copy()->subMonth()->format('Y-m') : $now->format('Y-m');
         }
+
+        return $monthYear;
+    }
+
+    public function index(Request $request)
+    {
+        // Ambil teacher_id dari user yang sedang login
+        $teacher = Teacher::where('user_id', Auth::id())->firstOrFail();
+
+        $monthYear = $this->resolveMonthYear($request);
 
         [$year, $month] = explode('-', $monthYear);
 
@@ -42,11 +49,7 @@ class TeachingJournalController extends Controller
     {
         $teacher = Teacher::where('user_id', Auth::id())->firstOrFail();
 
-        $monthYear = $request->input('month');
-        if (!$monthYear || !preg_match('/^\d{4}-\d{2}$/', $monthYear)) {
-            $now = \Carbon\Carbon::now();
-            $monthYear = ($now->day == 1) ? $now->copy()->subMonth()->format('Y-m') : $now->format('Y-m');
-        }
+        $monthYear = $this->resolveMonthYear($request);
 
         [$year, $month] = explode('-', $monthYear);
 

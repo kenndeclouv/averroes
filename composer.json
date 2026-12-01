@@ -12,6 +12,7 @@
         "php": "^8.2",
         "laravel/framework": "^12.40.2",
         "laravel/reverb": "^1.7",
+        "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
         "maatwebsite/excel": "^4.0",
         "minishlink/web-push": "^9.0",

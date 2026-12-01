@@ -6,9 +6,8 @@
 
     <script>
         $(document).ready(function() {
-            const date = new URLSearchParams(window.location.search).get('month') ?
-                moment(new URLSearchParams(window.location.search).get('month')).format('MMMM YYYY') :
-                moment().locale('id').format('MMMM YYYY');
+            const activeMonthYear = @json($monthYear);
+            const date = moment(activeMonthYear, 'YYYY-MM').locale('id').format('MMMM YYYY');
 
             $('#table').DataTable({
                 language: {
@@ -178,7 +177,7 @@
             <div class="modal-content">
                 <form action="{{ route('administrationadmin.journals.export_fingerprint') }}" method="POST" enctype="multipart/form-data" onsubmit="setTimeout(() => { $('#fingerprintModal').modal('hide'); Swal.fire('Berhasil!', 'File Excel sedang diproses dan akan segera diunduh.', 'success'); }, 500);">
                     @csrf
-                    <input type="hidden" name="month" value="{{ request('month', now()->format('Y-m')) }}">
+                    <input type="hidden" name="month" value="{{ $monthYear }}">
                     <input type="hidden" name="teacher_id" value="{{ request('teacher_id') }}">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel1">Export &amp; Log Fingerprint</h5>
@@ -186,7 +185,7 @@
                     </div>
                     <div class="modal-body">
                         @php
-                            $currentMonthYear = request('month', now()->format('Y-m'));
+                            $currentMonthYear = $monthYear;
                             $storedLogExists  = file_exists(storage_path("app/fingerprint_logs/{$currentMonthYear}.txt"));
                         @endphp
 

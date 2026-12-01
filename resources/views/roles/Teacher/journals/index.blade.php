@@ -6,9 +6,8 @@
 
     <script>
         $(document).ready(function() {
-            const date = new URLSearchParams(window.location.search).get('month') ?
-                moment(new URLSearchParams(window.location.search).get('month')).format('MMMM YYYY') :
-                moment().locale('id').format('MMMM YYYY');
+            const activeMonthYear = @json($monthYear);
+            const date = moment(activeMonthYear, 'YYYY-MM').locale('id').format('MMMM YYYY');
 
             $('#table').DataTable({
                 language: {
@@ -34,7 +33,7 @@
                             text: '<i class="fas fa-file-excel me-1"></i>Excel',
                             className: "dropdown-item",
                             action: function ( e, dt, node, config ) {
-                                window.location.href = "{{ route('teacher.journals.export') }}?month={{ request('month', now()->format('Y-m')) }}";
+                                window.location.href = "{{ route('teacher.journals.export') }}?month={{ $monthYear }}";
                             }
                         }
                     ]

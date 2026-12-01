@@ -101,7 +101,8 @@ use App\Http\Controllers\Treasurer\TransactionController as TreasurerTransaction
  * **Root**
  */
 Route::get('/', function () {
-    return view('index');
+    // return view('index');
+    return redirect()->route('login.index');
 });
 
 /**
@@ -239,6 +240,13 @@ Route::prefix('superadmin')->name('superadmin.')->middleware(['auth', 'can:isSup
         Route::post('restore/{filename}', [\App\Http\Controllers\SuperAdmin\BackupController::class, 'restore'])->name('restore');
         Route::post('upload-restore', [\App\Http\Controllers\SuperAdmin\BackupController::class, 'uploadAndRestore'])->name('upload-restore');
         Route::delete('destroy/{filename}', [\App\Http\Controllers\SuperAdmin\BackupController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('apikey')->name('apikey.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\SuperAdmin\ApiKeyController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\SuperAdmin\ApiKeyController::class, 'store'])->name('store');
+        Route::post('/{apiKey}/toggle', [\App\Http\Controllers\SuperAdmin\ApiKeyController::class, 'toggle'])->name('toggle');
+        Route::delete('/{apiKey}', [\App\Http\Controllers\SuperAdmin\ApiKeyController::class, 'destroy'])->name('destroy');
     });
 });
 
