@@ -15,7 +15,7 @@
                 class="app-brand-text demo menu-text text-primary fw-semibold ms-2">{{ ucfirst(config('app.name')) }}</span>
         </a>
 
-        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-none d-lg-block">
             <i class="fa-solid fa-chevron-left d-flex align-items-center justify-content-center"></i>
         </a>
     </div>
