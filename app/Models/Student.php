@@ -64,31 +64,31 @@ class Student extends Model
     public function getAttachmentFamilyRegisterAttribute($value)
     {
         if (!empty($value) && !is_null($value)) {
-            return asset("storage/uploads/family_registers/" . $value);  // Menggunakan helper asset() untuk path file
+            return asset("storage/uploads/family_registers/" . basename($value));  // Menggunakan helper asset() untuk path file
         }
     }
     public function getAttachmentBirthCertificateAttribute($value)
     {
         if (!empty($value) && !is_null($value)) {
-            return asset("storage/uploads/birth_certificates/" . $value);  // Menggunakan helper asset() untuk path file
+            return asset("storage/uploads/birth_certificates/" . basename($value));  // Menggunakan helper asset() untuk path file
         }
     }
     public function getAttachmentDiplomaAttribute($value)
     {
         if (!empty($value) && !is_null($value)) {
-            return asset("storage/uploads/diplomas/" . $value);  // Menggunakan helper asset() untuk path file
+            return asset("storage/uploads/diplomas/" . basename($value));  // Menggunakan helper asset() untuk path file
         }
     }
     public function getAttachmentFatherIdentityCardAttribute($value)
     {
         if (!empty($value) && !is_null($value)) {
-            return asset("storage/uploads/father_identity_cards/" . $value);  // Menggunakan helper asset() untuk path file
+            return asset("storage/uploads/father_identity_cards/" . basename($value));  // Menggunakan helper asset() untuk path file
         }
     }
     public function getAttachmentMotherIdentityCardAttribute($value)
     {
         if (!empty($value) && !is_null($value)) {
-            return asset("storage/uploads/mother_identity_cards/" . $value);  // Menggunakan helper asset() untuk path file
+            return asset("storage/uploads/mother_identity_cards/" . basename($value));  // Menggunakan helper asset() untuk path file
         }
     }
 

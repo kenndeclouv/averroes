@@ -166,6 +166,9 @@
                 class="menu-item {{ request()->routeIs($rolePrefix . '.transaction.index', $rolePrefix . '.transaction.show', $rolePrefix . '.transaction.edit') ? 'active' : '' }}">
                 <a href="{{ route($rolePrefix . '.transaction.index') }}" class="menu-link">Daftar Transaksi</a>
             </li>
+            <li class="menu-item {{ request()->routeIs('treasurer.spp.*') ? 'active' : '' }}">
+                <a href="{{ route('treasurer.spp.index') }}" class="menu-link">Kartu SPP</a>
+            </li>
         </ul>
     </li>
 @endif
