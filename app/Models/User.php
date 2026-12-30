@@ -107,6 +107,7 @@ class User extends Authenticatable
                 'treasurer' => 'treasurer',
                 'parent' => 'parent',
                 'facilitiesadmin' => 'facilities_admin',
+                'headmaster' => 'head_master',
             ];
 
             foreach ($prefixRoleMap as $prefix => $roleCode) {

@@ -96,6 +96,8 @@ use App\Http\Controllers\StudentRegistrant\HomeController as StudentRegistrantHo
 use App\Http\Controllers\Treasurer\HomeController as TreasurerHome;
 use App\Http\Controllers\Treasurer\TransactionController as TreasurerTransaction;
 use App\Http\Controllers\Treasurer\StudentFeeController as TreasurerStudentFee;
+// HEAD MASTER
+use App\Http\Controllers\HeadMaster\HomeController as HeadMasterHome;
 
 
 /**
@@ -544,11 +546,29 @@ Route::prefix('treasurer')->name('treasurer.')->middleware(['auth', 'can:isTreas
 });
 
 /**
+ * **Head Master Routes**
+ */
+Route::prefix('headmaster')->name('headmaster.')->middleware(['auth', 'can:isHeadMaster'])->group(function () {
+    Route::redirect('/', '/headmaster/home', 301);
+    Route::get('home', [HeadMasterHome::class, 'index'])->name('home');
+});
+
+// PARENT
+use App\Http\Controllers\Parent\HomeController as ParentHome;
+use App\Http\Controllers\Parent\StudentFeeController as ParentStudentFee;
+
+/**
  * **Parent Routes**
  */
 Route::prefix('parent')->name('parent.')->middleware(['auth', 'can:isParent'])->group(function () {
     Route::redirect('/', '/parent/home', 301);
-    Route::get('home', [\App\Http\Controllers\Parent\HomeController::class, 'index'])->name('home');
+    Route::get('home', [ParentHome::class, 'index'])->name('home');
+
+    Route::prefix('spp')->name('spp.')->group(function () {
+        Route::get('/', [ParentStudentFee::class, 'index'])->name('index');
+        Route::get('show/{student}', [ParentStudentFee::class, 'show'])->name('show');
+        Route::post('upload/{student}', [ParentStudentFee::class, 'uploadProof'])->name('upload');
+    });
 });
 
 /**

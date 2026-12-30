@@ -60,6 +60,8 @@
                                     <i class="fa-solid fa-screwdriver-wrench me-2 text-secondary" style="width: 20px;"></i>
                                 @elseif ($r->code === 'parent')
                                     <i class="fa-solid fa-users me-2 text-dark" style="width: 20px;"></i>
+                                @elseif ($r->code === 'head_master')
+                                    <i class="fa-solid fa-user-tie me-2 text-primary" style="width: 20px;"></i>
                                 @else
                                     <i class="fa-solid fa-user-tag me-2 text-muted" style="width: 20px;"></i>
                                 @endif
@@ -165,6 +167,8 @@
                             <i class="fa-solid fa-screwdriver-wrench fa-xl"></i>
                         @elseif ($user->active_role_code === 'parent')
                             <i class="fa-solid fa-users fa-xl"></i>
+                        @elseif ($user->active_role_code === 'head_master')
+                            <i class="fa-solid fa-user-tie fa-xl"></i>
                         @else
                             <i class="fa-solid fa-user-gear fa-xl"></i>
                         @endif
@@ -189,6 +193,8 @@
                                             <i class="fa-solid fa-screwdriver-wrench me-3"></i>
                                         @elseif ($r->code === 'parent')
                                             <i class="fa-solid fa-users me-3"></i>
+                                        @elseif ($r->code === 'head_master')
+                                            <i class="fa-solid fa-user-tie me-3"></i>
                                         @else
                                             <i class="fa-solid fa-user-tag me-3"></i>
                                         @endif
