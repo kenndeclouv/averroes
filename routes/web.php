@@ -532,17 +532,20 @@ Route::prefix('treasurer')->name('treasurer.')->middleware(['auth', 'can:isTreas
         Route::put('update/{category}', [TreasurerTransaction::class, 'categoryUpdate'])->name('update');
         Route::delete('destroy/{category}', [TreasurerTransaction::class, 'categoryDestroy'])->name('destroy');
     });
+});
 
-    Route::prefix('spp')->name('spp.')->group(function () {
-        Route::get('/', [TreasurerStudentFee::class, 'index'])->name('index');
-        Route::get('commitment/{student}', [TreasurerStudentFee::class, 'editCommitment'])->name('commitment');
-        Route::post('commitment/{student}', [TreasurerStudentFee::class, 'saveCommitment'])->name('commitment.save');
-        Route::get('show/{student}', [TreasurerStudentFee::class, 'show'])->name('show');
-        Route::post('payment/{student}', [TreasurerStudentFee::class, 'storePayment'])->name('payment.store');
-        Route::post('payment/{payment}/approve', [TreasurerStudentFee::class, 'approvePayment'])->name('payment.approve');
-        Route::post('payment/{payment}/reject', [TreasurerStudentFee::class, 'rejectPayment'])->name('payment.reject');
-        Route::get('print/{student}', [TreasurerStudentFee::class, 'printCard'])->name('print');
-    });
+/**
+ * **SPP Management Routes (Bendahara, Admin Administrasi, Super Admin)**
+ */
+Route::prefix('treasurer/spp')->name('treasurer.spp.')->middleware(['auth', 'can:isTreasurerOrAdmin'])->group(function () {
+    Route::get('/', [TreasurerStudentFee::class, 'index'])->name('index');
+    Route::get('commitment/{student}', [TreasurerStudentFee::class, 'editCommitment'])->name('commitment');
+    Route::post('commitment/{student}', [TreasurerStudentFee::class, 'saveCommitment'])->name('commitment.save');
+    Route::get('show/{student}', [TreasurerStudentFee::class, 'show'])->name('show');
+    Route::post('payment/{student}', [TreasurerStudentFee::class, 'storePayment'])->name('payment.store');
+    Route::post('payment/{payment}/approve', [TreasurerStudentFee::class, 'approvePayment'])->name('payment.approve');
+    Route::post('payment/{payment}/reject', [TreasurerStudentFee::class, 'rejectPayment'])->name('payment.reject');
+    Route::get('print/{student}', [TreasurerStudentFee::class, 'printCard'])->name('print');
 });
 
 /**

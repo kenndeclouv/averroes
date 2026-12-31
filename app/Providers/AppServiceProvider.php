@@ -109,6 +109,12 @@ class AppServiceProvider extends ServiceProvider
                     return $user->hasRole($role->code);
                 });
             }
+
+            Gate::define('isTreasurerOrAdmin', function ($user) {
+                return $user->hasRole('super_admin')
+                    || $user->hasRole('treasurer')
+                    || $user->hasRole('administration_admin');
+            });
         }
     }
 }
