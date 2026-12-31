@@ -379,7 +379,7 @@
                     <tbody class="class-group">
                     <tr class="{{ $barClass }}">
                         <td class="text-center">{{ $year }}</td>
-                        <td>SPP (Uang Makan) Laundry<br>Kelas {{ $year }}</td>
+                        <td>Biaya Bulanan Kelas {{ $year }}</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -401,7 +401,7 @@
                     @endforeach
                     <tr class="summary-row">
                         <td></td>
-                        <td>Jumlah Total Tagihan</td>
+                        <td>Total</td>
                         <td class="text-right">Rp {{ number_format($yearPaid, 0, ',', '.') }}</td>
                         <td></td>
                         <td class="text-right">Rp {{ number_format($yearSisa, 0, ',', '.') }}</td>

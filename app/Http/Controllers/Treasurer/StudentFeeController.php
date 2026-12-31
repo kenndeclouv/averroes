@@ -139,7 +139,7 @@ class StudentFeeController extends Controller
         return back()->with('success', 'Bukti transfer ditolak.');
     }
 
-    public function printCard(Student $student)
+    public function printCard(Request $request, Student $student)
     {
         $commitment = StudentFeeCommitment::where('student_id', $student->id)->firstOrFail();
 
@@ -148,6 +148,12 @@ class StudentFeeController extends Controller
             ->orderBy('period_date')
             ->orderBy('id')
             ->get();
+
+        $selectedYears = $request->input('years');
+        if (is_array($selectedYears) && count($selectedYears) > 0) {
+            $selectedYears = array_map('intval', $selectedYears);
+            $payments = $payments->filter(fn($p) => in_array((int) $p->year_level, $selectedYears, true));
+        }
 
         $annualPayments = $payments->whereIn('category', ['initial', 'reregistration']);
         $monthlyByYear = $payments->where('category', 'monthly')->groupBy('year_level');

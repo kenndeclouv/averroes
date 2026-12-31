@@ -17,9 +17,9 @@
             <a href="{{ route('treasurer.spp.commitment', $student->id) }}" class="btn btn-outline-primary">
                 <i class="fa-solid fa-file-pen me-1"></i> Edit Komitmen
             </a>
-            <a href="{{ route('treasurer.spp.print', $student->id) }}" target="_blank" class="btn btn-success">
+            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#printModal">
                 <i class="fa-solid fa-print me-1"></i> Print Kartu SPP
-            </a>
+            </button>
         </div>
     </div>
 
@@ -185,7 +185,7 @@
         @endphp
         <div class="card mb-4">
             <div class="card-header border-bottom d-flex justify-content-between align-items-center">
-                <h5 class="card-title mb-0">B. SPP (Uang Makan) & Laundry — Kelas {{ $year }}</h5>
+                <h5 class="card-title mb-0">Biaya Bulanan Kelas {{ $year }}</h5>
                 <span class="text-muted small">Tarif/bln: Rp {{ number_format($summary['total_monthly_rate'], 0, ',', '.') }}</span>
             </div>
             <div class="card-datatable table-responsive">
@@ -235,7 +235,7 @@
                             </tr>
                         @endforeach
                         <tr class="table-secondary fw-bold">
-                            <td colspan="2">Jumlah Total Tagihan Kelas {{ $year }}</td>
+                            <td colspan="2">Total</td>
                             <td class="text-end">Rp {{ number_format($yearPaid, 0, ',', '.') }}</td>
                             <td></td>
                             <td class="text-end text-danger">Rp {{ number_format($yearSisa, 0, ',', '.') }}</td>
@@ -270,6 +270,35 @@
                 </tr>
             </table>
         </div>
+    </div>
+</div>
+
+{{-- Modal Print Custom Kartu SPP --}}
+<div class="modal fade" id="printModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content" action="{{ route('treasurer.spp.print', $student->id) }}" method="GET" target="_blank">
+            <div class="modal-header">
+                <h5 class="modal-title">Print Kartu SPP — Pilih Kelas/Tahun</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small mb-3">Centang tahun/kelas yang ingin dimasukkan ke dalam cetakan Kartu SPP (agar tagihan tahun berikutnya tidak ikut ter-include).</p>
+                @foreach ($monthlyByYear->keys() as $y)
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="years[]" value="{{ $y }}" id="print_year_{{ $y }}" checked>
+                        <label class="form-check-label" for="print_year_{{ $y }}">
+                            Kelas {{ $y }}
+                        </label>
+                    </div>
+                @endforeach
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-print me-1"></i> Cetak Kartu SPP
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 

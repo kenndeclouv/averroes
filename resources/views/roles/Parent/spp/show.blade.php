@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
         @foreach ($monthlyByYear as $year => $items)
             <div class="card mb-4">
                 <div class="card-header border-bottom">
-                    <h5 class="card-title mb-0">B. SPP (Uang Makan) & Laundry — Kelas {{ $year }}</h5>
+                    <h5 class="card-title mb-0">Biaya Bulanan Kelas {{ $year }}</h5>
                 </div>
                 <div class="card-datatable table-responsive">
                     <table class="table table-bordered align-middle mb-0">
